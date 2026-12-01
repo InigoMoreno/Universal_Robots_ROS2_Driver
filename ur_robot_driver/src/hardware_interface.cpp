@@ -278,6 +278,9 @@ std::vector<hardware_interface::StateInterface> URPositionHardwareInterface::exp
         tf_prefix + "gpio", "standard_analog_output_" + std::to_string(i), &standard_analog_output_[i]));
   }
 
+  state_interfaces.emplace_back(hardware_interface::StateInterface(
+      tf_prefix + "gpio", "output_double_register_24", &output_double_register_24_));
+
   state_interfaces.emplace_back(
       hardware_interface::StateInterface(tf_prefix + "gpio", "tool_output_voltage", &tool_output_voltage_copy_));
 
@@ -893,6 +896,7 @@ hardware_interface::return_type URPositionHardwareInterface::read(const rclcpp::
     readData(data_package_buffer_, "payload", rtde_payload_mass_);
     readData(data_package_buffer_, "payload_cog", rtde_payload_cog_);
     readData(data_package_buffer_, "payload_inertia", rtde_payload_inertia_);
+    readData(data_package_buffer_, "output_double_register_24", output_double_register_24_);
 
     // required transforms
     extractToolPose();

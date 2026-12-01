@@ -222,6 +222,7 @@ protected:
   int32_t safety_mode_;
   std::bitset<4> robot_status_bits_;
   std::bitset<11> safety_status_bits_;
+  double output_double_register_24_;
 
   // asynchronous commands
   std::array<double, 18> standard_dig_out_bits_cmd_;
